@@ -21,19 +21,19 @@ export const PATCHES: Patch[] = [
 	},
 	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(T,h,Ue,{kind:"human"},{inlinePastes:Me}),Bn()',
-		to: 'await e.send(T,he?[]:h,Ue,{kind:"human"},{inlinePastes:Me}),Bn()',
+		from: 'await e.send(V,g,Te,{kind:"human"},{inlinePastes:Oe}),jn()',
+		to: 'await e.send(V,ce?[]:g,Te,{kind:"human"},{inlinePastes:Oe}),jn()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
-		from: 'click to compact`,onClick:()=>{a(!1),t()}',
-		to: 'click to compact`,onClick:()=>{a(!1);const _d=document.createElement("dialog");_d.style.cssText="background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);border:1px solid var(--vscode-widget-border,#454545);border-radius:6px;padding:20px;min-width:260px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-family:var(--vscode-font-family);font-size:var(--vscode-font-size,13px)";_d.innerHTML=\'<form method="dialog" style="margin:0"><p style="margin:0 0 16px;line-height:1.5">Compact conversation now?<br>This cannot be undone.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button value="cancel" style="padding:4px 14px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:none;border-radius:3px;cursor:pointer;font:inherit">Cancel</button><button value="ok" autofocus style="padding:4px 14px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:none;border-radius:3px;cursor:pointer;font:inherit">Compact</button></div></form>\';document.body.appendChild(_d);_d.showModal();_d.addEventListener("close",()=>{if(_d.returnValue==="ok")t();_d.remove()})}',
+		from: 'click to compact`,onClick:()=>{s(!1),t()}',
+		to: 'click to compact`,onClick:()=>{s(!1);const _d=document.createElement("dialog");_d.style.cssText="background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);border:1px solid var(--vscode-widget-border,#454545);border-radius:6px;padding:20px;min-width:260px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-family:var(--vscode-font-family);font-size:var(--vscode-font-size,13px)";_d.innerHTML=\'<form method="dialog" style="margin:0"><p style="margin:0 0 16px;line-height:1.5">Compact conversation now?<br>This cannot be undone.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button value="cancel" style="padding:4px 14px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:none;border-radius:3px;cursor:pointer;font:inherit">Cancel</button><button value="ok" autofocus style="padding:4px 14px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:none;border-radius:3px;cursor:pointer;font:inherit">Compact</button></div></form>\';document.body.appendChild(_d);_d.showModal();_d.addEventListener("close",()=>{if(_d.returnValue==="ok")t();_d.remove()})}',
 	},
 	{
 		name: 'Feature 4: Respect ~/.claude/settings.json permissions in plan mode',
 		targetFile: 'extension',
-		from: ',l=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:i,...s},o)).result;',
-		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(p)=>{const _m=p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return p===t;if(_m[1]!==t)return!1;const c=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(c)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let l=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:i,...s},o)).result;',
+		from: ',c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
+		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(_p)=>{const _m=_p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return _p===t;if(_m[1]!==t)return!1;const _cmd=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(_cmd)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
 	},
 	{
 		name: 'Feature 5: Label panel as patched (activitybar container)',
