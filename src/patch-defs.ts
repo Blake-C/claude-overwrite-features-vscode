@@ -21,8 +21,8 @@ export const PATCHES: Patch[] = [
 	},
 	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(V,h,G,{kind:"human"},{inlinePastes:Te,canEdit:!Ht,fromCompactButton:Re}),mr()',
-		to: 'await e.send(V,Ht?[]:h,G,{kind:"human"},{inlinePastes:Te,canEdit:!Ht,fromCompactButton:Re}),mr()',
+		from: 'await e.send(Q,h,Qe,{kind:"human"},{inlinePastes:No,canEdit:!hn,fromCompactButton:Ce}),ur()',
+		to: 'await e.send(Q,hn?[]:h,Qe,{kind:"human"},{inlinePastes:No,canEdit:!hn,fromCompactButton:Ce}),ur()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
@@ -32,8 +32,8 @@ export const PATCHES: Patch[] = [
 	{
 		name: 'Feature 4: Respect ~/.claude/settings.json permissions in plan mode',
 		targetFile: 'extension',
-		from: ',c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
-		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(_p)=>{const _m=_p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return _p===t;if(_m[1]!==t)return!1;const _cmd=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(_cmd)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
+		from: ',d=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
+		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(_p)=>{const _m=_p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return _p===t;if(_m[1]!==t)return!1;const _cmd=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(_cmd)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let d=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
 	},
 	{
 		name: 'Feature 5: Label panel as patched (activitybar container)',
