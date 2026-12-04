@@ -98,7 +98,7 @@ Docker Desktop has to be running. The base image is pinned by digest to `node:26
 npm run vsix
 
 # Install into VS Code
-code --install-extension claude-overwrite-features-0.7.40.vsix
+code --install-extension claude-overwrite-features-0.7.41.vsix
 ```
 
 Then **reload VS Code**. The extension activates on startup and applies patches automatically.
