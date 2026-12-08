@@ -15,14 +15,19 @@ export interface Patch {
 
 export const PATCHES: Patch[] = [
 	{
-		name: 'Feature 1: Send only a real selection, not the open file',
+		name: 'Feature 1: Send only a real selection, not the open file (selection update)',
 		from: 'this.dismissedSelection=void 0,this.selection.value=e',
 		to: 'this.dismissedSelection=void 0,this.selection.value=e?.selectedText?e:void 0',
 	},
 	{
+		name: 'Feature 1: Send only a real selection, not the open file (selection seed)',
+		from: 'seedSelection(e){if(!this.selection.value&&!this.dismissedSelection)this.selection.value=e}',
+		to: 'seedSelection(e){if(!this.selection.value&&!this.dismissedSelection)this.selection.value=e?.selectedText?e:void 0}',
+	},
+	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(te,b,Uo,{kind:"human"},{inlinePastes:Wr,canEdit:!Bt,fromCompactButton:ze,atPress:pt}),ta()',
-		to: 'await e.send(te,Bt?[]:b,Uo,{kind:"human"},{inlinePastes:Wr,canEdit:!Bt,fromCompactButton:ze,atPress:pt}),ta()',
+		from: 'await e.send(Z,k,tr,{kind:"human"},{inlinePastes:X,canEdit:!na,fromCompactButton:$e,atPress:Qe}),Fo()',
+		to: 'await e.send(Z,na?[]:k,tr,{kind:"human"},{inlinePastes:X,canEdit:!na,fromCompactButton:$e,atPress:Qe}),Fo()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
@@ -32,8 +37,8 @@ export const PATCHES: Patch[] = [
 	{
 		name: 'Feature 4: Respect ~/.claude/settings.json permissions in plan mode',
 		targetFile: 'extension',
-		from: ',d=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
-		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(_p)=>{const _m=_p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return _p===t;if(_m[1]!==t)return!1;const _cmd=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(_cmd)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let d=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
+		from: ',c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
+		to: ';try{const _fs=require("fs"),_cs=JSON.parse(_fs.readFileSync(require("path").join(require("os").homedir(),".claude","settings.json"),"utf8")),_al=_cs?.permissions?.allow??[],_dl=_cs?.permissions?.deny??[],_mn=(_p)=>{const _m=_p.match(/^(\\w+)\\((.+)\\)$/);if(!_m)return _p===t;if(_m[1]!==t)return!1;const _cmd=typeof n==="object"&&n!==null?n.command??n.cmd??n.input??JSON.stringify(n):"";return new RegExp("^"+_m[2].replace(/\\*/g,".*")+"$").test(_cmd)};if(!_dl.some(_mn)&&_al.some(_mn))return{behavior:"allow",updatedInput:n}}catch(_e){}let c=(await this.sendRequest(e,{type:"tool_permission_request",toolName:t,inputs:n,suggestions:a,...s},o)).result;',
 	},
 	{
 		name: 'Feature 5: Label panel as patched (activitybar container)',
