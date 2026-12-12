@@ -26,13 +26,13 @@ export const PATCHES: Patch[] = [
 	},
 	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(ee,k,Ne,{kind:"human"},{inlinePastes:Qe,canEdit:!Z,fromCompactButton:Ue,atPress:dt}),gr()',
-		to: 'await e.send(ee,Z?[]:k,Ne,{kind:"human"},{inlinePastes:Qe,canEdit:!Z,fromCompactButton:Ue,atPress:dt}),gr()',
+		from: 'await e.send(J,k,yn,{kind:"human"},{inlinePastes:$n,canEdit:!bn,fromCompactButton:H,atPress:de}),Ao()',
+		to: 'await e.send(J,bn?[]:k,yn,{kind:"human"},{inlinePastes:$n,canEdit:!bn,fromCompactButton:H,atPress:de}),Ao()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
-		from: 'click to compact`,onClick:()=>{s(!1),t()}',
-		to: 'click to compact`,onClick:()=>{s(!1);const _d=document.createElement("dialog");_d.style.cssText="background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);border:1px solid var(--vscode-widget-border,#454545);border-radius:6px;padding:20px;min-width:260px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-family:var(--vscode-font-family);font-size:var(--vscode-font-size,13px)";_d.innerHTML=\'<form method="dialog" style="margin:0"><p style="margin:0 0 16px;line-height:1.5">Compact conversation now?<br>This cannot be undone.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button value="cancel" style="padding:4px 14px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:none;border-radius:3px;cursor:pointer;font:inherit">Cancel</button><button value="ok" autofocus style="padding:4px 14px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:none;border-radius:3px;cursor:pointer;font:inherit">Compact</button></div></form>\';document.body.appendChild(_d);_d.showModal();_d.addEventListener("close",()=>{if(_d.returnValue==="ok")t();_d.remove()})}',
+		from: 'click to compact`,onClick:()=>{l(!1),n()}',
+		to: 'click to compact`,onClick:()=>{l(!1);const _d=document.createElement("dialog");_d.style.cssText="background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);border:1px solid var(--vscode-widget-border,#454545);border-radius:6px;padding:20px;min-width:260px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-family:var(--vscode-font-family);font-size:var(--vscode-font-size,13px)";_d.innerHTML=\'<form method="dialog" style="margin:0"><p style="margin:0 0 16px;line-height:1.5">Compact conversation now?<br>This cannot be undone.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button value="cancel" style="padding:4px 14px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:none;border-radius:3px;cursor:pointer;font:inherit">Cancel</button><button value="ok" autofocus style="padding:4px 14px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:none;border-radius:3px;cursor:pointer;font:inherit">Compact</button></div></form>\';document.body.appendChild(_d);_d.showModal();_d.addEventListener("close",()=>{if(_d.returnValue==="ok")n();_d.remove()})}',
 	},
 	{
 		name: 'Feature 4: Respect ~/.claude/settings.json permissions in plan mode',
