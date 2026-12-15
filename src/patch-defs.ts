@@ -26,8 +26,8 @@ export const PATCHES: Patch[] = [
 	},
 	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(J,k,yn,{kind:"human"},{inlinePastes:$n,canEdit:!bn,fromCompactButton:H,atPress:de}),Ao()',
-		to: 'await e.send(J,bn?[]:k,yn,{kind:"human"},{inlinePastes:$n,canEdit:!bn,fromCompactButton:H,atPress:de}),Ao()',
+		from: 'await e.send(Z,k,An,{kind:"human"},{inlinePastes:Kn,canEdit:!Mn,fromCompactButton:ie,atPress:Ie}),To()',
+		to: 'await e.send(Z,Mn?[]:k,An,{kind:"human"},{inlinePastes:Kn,canEdit:!Mn,fromCompactButton:ie,atPress:Ie}),To()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
