@@ -46,7 +46,12 @@
 	<key>StandardErrorPath</key>
 	<string>__HOME__/Library/Logs/claude-overwrite-watcher.log</string>
 
+	<!--
+	  Background throttles CPU and I/O enough that `npm run compile` and
+	  `npm run vsix` can take minutes on a busy machine. Adaptive leaves the
+	  Background class only on XPC activity, and this script has none.
+	-->
 	<key>ProcessType</key>
-	<string>Background</string>
+	<string>Standard</string>
 </dict>
 </plist>
