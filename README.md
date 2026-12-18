@@ -14,7 +14,7 @@ A companion VS Code extension that patches five UX behaviors in the [Claude Code
 
    Until v0.7.0 this patch flipped the default of the footer's include-file toggle to off. Claude Code v2.1.270 removed that toggle and replaced it with the chip, and it now sends the open file with every message that is not a slash command, so the patch works on the session's selection handler instead. The v0.6.56 entry in [CHANGELOG.md](CHANGELOG.md) lists the three replacements that were considered.
 
-   Claude Code v2.1.339 added a second session method that writes the same selection signal, `seedSelection`, which stores the current editor selection whenever the session has no selection and none was dismissed. It bypassed the selection handler this patch gates, so from v0.7.43 the feature replaces two strings instead of one and the health check reports the two sites separately.
+   Claude Code v2.1.339 added a second session method that writes the same selection signal, `seedSelection`, which stores the current editor selection whenever the session has no selection and none was dismissed. It bypassed the selection handler this patch gates, so from v0.7.43 the feature replaced two strings instead of one and the health check reported the two sites separately. Claude Code v2.1.352 rewrote `seedSelection` to call the selection handler instead of writing the signal itself, so one gate covers both paths again and from v0.7.50 the feature is back to a single string.
 
 2. **Attachments are not sent with slash commands.** When you have files attached and trigger `/compact` (or any slash command), those attachments are withheld from the command. Files remain attached and are sent with your next regular message.
 
@@ -100,7 +100,7 @@ Docker Desktop has to be running. The base image is pinned by digest to `node:26
 npm run vsix
 
 # Install into VS Code
-code --install-extension claude-overwrite-features-0.7.49.vsix
+code --install-extension claude-overwrite-features-0.7.50.vsix
 ```
 
 Then **reload VS Code**. The extension activates on startup and applies patches automatically.

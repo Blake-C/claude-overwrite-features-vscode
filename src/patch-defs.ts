@@ -15,19 +15,14 @@ export interface Patch {
 
 export const PATCHES: Patch[] = [
 	{
-		name: 'Feature 1: Send only a real selection, not the open file (selection update)',
-		from: 'this.dismissedSelection=void 0,this.selection.value=e',
-		to: 'this.dismissedSelection=void 0,this.selection.value=e?.selectedText?e:void 0',
-	},
-	{
-		name: 'Feature 1: Send only a real selection, not the open file (selection seed)',
-		from: 'seedSelection(e){if(!this.selection.value&&!this.dismissedSelection)this.selection.value=e}',
-		to: 'seedSelection(e){if(!this.selection.value&&!this.dismissedSelection)this.selection.value=e?.selectedText?e:void 0}',
+		name: 'Feature 1: Send only a real selection, not the open file',
+		from: 'if(this.dismissedSelection=void 0,e)this.removedSelection=void 0;this.selection.value=e}',
+		to: 'if(this.dismissedSelection=void 0,e)this.removedSelection=void 0;this.selection.value=e?.selectedText?e:void 0}',
 	},
 	{
 		name: 'Feature 2: Skip attachments on slash commands',
-		from: 'await e.send(Y,k,Ot,{kind:"human"},{inlinePastes:dn,canEdit:!Je,fromCompactButton:qe,atPress:dt}),Wa()',
-		to: 'await e.send(Y,Je?[]:k,Ot,{kind:"human"},{inlinePastes:dn,canEdit:!Je,fromCompactButton:qe,atPress:dt}),Wa()',
+		from: 'await e.send(X,k,et,{kind:"human"},{inlinePastes:Nt,canEdit:!Oe,fromCompactButton:qe,atPress:pt}),Cr()',
+		to: 'await e.send(X,Oe?[]:k,et,{kind:"human"},{inlinePastes:Nt,canEdit:!Oe,fromCompactButton:qe,atPress:pt}),Cr()',
 	},
 	{
 		name: 'Feature 3: Confirm before compacting',
